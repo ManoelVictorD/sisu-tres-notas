@@ -102,13 +102,15 @@ export const NOTAS_EXEMPLO: NotasPorEdicao = {
 };
 
 export function limitarNota(valor: unknown): number {
-  const n = typeof valor === 'number' ? valor : Number(valor);
+  // Só número/string convertem: objeto hostil (ex.: sem protótipo) quebra
+  // Number() com TypeError — achado do fuzz A46 em 15/12/2026.
+  const n = typeof valor === 'number' || typeof valor === 'string' ? Number(valor) : Number.NaN;
   if (!Number.isFinite(n)) return 0;
   return Math.min(1000, Math.max(0, Math.round(n * 10) / 10));
 }
 
 export function limitarPeso(valor: unknown): number {
-  const n = typeof valor === 'number' ? valor : Number(valor);
+  const n = typeof valor === 'number' || typeof valor === 'string' ? Number(valor) : Number.NaN;
   if (!Number.isFinite(n)) return 0;
   return Math.min(10, Math.max(0, Math.round(n * 10) / 10));
 }

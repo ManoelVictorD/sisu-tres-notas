@@ -75,3 +75,14 @@ sem dado de usuário em servidor. Baseline aplicada: seção 1 + seção 3
 
 - Não acessa o Sisu/Prouni/Fies, não faz inscrição, não consulta nota de
   corte, não guarda dado em servidor, não pede senha/CPF/pagamento.
+
+## Decisão registrada — alerta CodeQL js/clear-text-storage (15/12/2026)
+
+Alerta CodeQL nº 6 (high, `src/lib/storage.ts`): o que grava em localStorage é
+nota/peso/ponto do simulador, sem conta, sem rede, sem credencial/CPF, com
+sanitização completa na leitura (`sanitizarEstado`) e aviso ao usuário.
+Decisão: manter minimização + local-only + sanitização (não cifrar estado sem
+segredo, que daria falsa sensação de proteção sem chave fora do aparelho) e
+dispensar o alerta com esta justificativa escrita — nunca alerta ignorado em
+silêncio. Re-verificação: dono Pôti, próxima auditoria; se um dia houver conta
+ou dado sensível, cifrar como agenda-simples faz.

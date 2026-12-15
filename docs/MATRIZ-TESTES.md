@@ -24,11 +24,11 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 16 | IAST | N/A | Sem servidor instrumentável; SAST+DAST cobrem a superfície |
 | 17 | SCA | ✅ | `npm audit --audit-level=high`, Trivy fs, Socket Firewall, Dependabot |
 | 18 | Secret scan | ✅ | Gitleaks histórico completo com trava A51 + TruffleHog verified,unknown |
-| 19 | Fuzz | ✅ | Entradas extremas/NaN/texto/JSON quebrado nos testes de motor e storage |
+| 19 | Fuzz | ✅ | Job de fuzz no CI (`.github/workflows/fuzz.yml`, harness `fuzz/fuzz-motor-storage.ts`, FUZZ_RUNS=5000, RNG determinístico) sobre motor e storage; entradas extremas também nos testes unitários (A46, 15/12/2026) |
 | 20 | Pentest | ✅ | `docs/TESTE-ADVERSARIO.md` (vetores tentados e desprovados) |
-| 21 | Mutação | N/A | Motor pequeno com asserts de valor exato; mutação formal desproporcional — registrado, não escondido |
-| 22 | Property-based | ✅ | Desafio determinístico verificado em várias sementes: resposta = maior média ponderada |
-| 23 | Snapshot | N/A | Sem snapshot frágil de DOM; asserts semânticos por papel/texto |
+| 21 | Mutação | GAP | Superfície existe: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — antes N/A por desproporcionalidade, corrigido em 15/12/2026 (A65) |
+| 22 | Property-based | GAP | Superfície existe e o desafio determinístico é só evidência parcial: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) até property-based formal na suíte (A65, 15/12/2026) |
+| 23 | Snapshot | GAP | Superfície existe: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte); asserts semânticos atuais não são snapshot (A65, 15/12/2026) |
 | 24 | Compatibilidade | ✅ | Navegadores modernos (ES2022); sem API exótica |
 | 25 | Dispositivo/responsivo | ✅ | Grades que colapsam, tabelas com `overflow-x-auto`, viewport meta |
 | 26 | Offline/PWA | N/A | Sem service worker por decisão registrada (A29); página carregada funciona sem rede |

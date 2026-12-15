@@ -68,7 +68,7 @@ function sanitizarPesos(bruto: unknown, padrao: Pesos): Pesos {
 }
 
 function numeroSeguro(bruto: unknown, padrao: number, maximo: number): number {
-  const n = typeof bruto === 'number' ? bruto : Number(bruto);
+  const n = typeof bruto === 'number' || typeof bruto === 'string' ? Number(bruto) : Number.NaN;
   if (!Number.isFinite(n) || n < 0) return padrao;
   return Math.min(maximo, Math.floor(n));
 }
@@ -90,7 +90,8 @@ export function sanitizarEstado(bruto: unknown): EstadoSalvo {
   const referencias: Record<string, number> = {};
   for (const curso of CURSOS_EXEMPLO) {
     pesosPorCurso[curso.id] = sanitizarPesos(pesosBrutos[curso.id], curso.pesos);
-    const ref = Number(refsBrutas[curso.id]);
+    const refBruta = refsBrutas[curso.id];
+    const ref = typeof refBruta === 'number' || typeof refBruta === 'string' ? Number(refBruta) : Number.NaN;
     referencias[curso.id] =
       Number.isFinite(ref) && ref >= 0 && ref <= 1000 ? ref : curso.referenciaExemplo;
   }
@@ -100,8 +101,8 @@ export function sanitizarEstado(bruto: unknown): EstadoSalvo {
     notas,
     pesosPorCurso,
     referencias,
-    opcao1: idsValidos.has(String(dados.opcao1)) ? String(dados.opcao1) : padrao.opcao1,
-    opcao2: idsValidos.has(String(dados.opcao2)) ? String(dados.opcao2) : padrao.opcao2,
+    opcao1: typeof dados.opcao1 === 'string' && idsValidos.has(dados.opcao1) ? dados.opcao1 : padrao.opcao1,
+    opcao2: typeof dados.opcao2 === 'string' && idsValidos.has(dados.opcao2) ? dados.opcao2 : padrao.opcao2,
     pontos: numeroSeguro(dados.pontos, 0, 1_000_000),
     acertos: numeroSeguro(dados.acertos, 0, 100_000),
     tentativas: numeroSeguro(dados.tentativas, 0, 100_000),
