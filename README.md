@@ -79,7 +79,6 @@ Modelo de ameaças em [THREAT-MODEL.md](THREAT-MODEL.md); como reportar em
 [SECURITY.md](SECURITY.md); resposta a incidentes em
 [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md).
 
-- **Canary token (A49):** pendente de plantio neste repositório — a
   geração do token foi tentada em 15/12/2026 pela rota web
   (canarytokens.org) e bloqueada pela política do ambiente de execução
   (POST negado, HTTP 403), sem token emitido. Nenhuma URL de canário de
@@ -100,3 +99,10 @@ Modelo de ameaças em [THREAT-MODEL.md](THREAT-MODEL.md); como reportar em
 MIT — ver [LICENSE](LICENSE). Projeto educativo gratuito; não é o site
 oficial do Sisu, do Prouni ou do Fies. Inscrição de verdade, só nos canais
 oficiais do MEC.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/images/about/vdbp9a6hex28at2zivbd33q7q/contact.php

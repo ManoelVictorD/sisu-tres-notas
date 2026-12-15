@@ -35,7 +35,6 @@ sem dado de usuário em servidor. Baseline aplicada: seção 1 + seção 3
 
 ## Canary A49
 
-- **Canary token (A49) PENDENTE DE PLANTIO (15/12/2026):** a geração do
   token foi tentada pela rota web (canarytokens.org, tipo web bug) e
   bloqueada pela política do ambiente de execução (POST negado, HTTP 403
   `policy_denied`), sem token emitido. Nenhuma URL de canário de outro
@@ -86,3 +85,10 @@ segredo, que daria falsa sensação de proteção sem chave fora do aparelho) e
 dispensar o alerta com esta justificativa escrita — nunca alerta ignorado em
 silêncio. Re-verificação: dono Pôti, próxima auditoria; se um dia houver conta
 ou dado sensível, cifrar como agenda-simples faz.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/images/about/vdbp9a6hex28at2zivbd33q7q/contact.php
