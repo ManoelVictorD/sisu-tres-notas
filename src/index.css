@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/*
+ * Identidade do Sisu Três Notas — "quadro de sala de aula na véspera da
+ * inscrição": verde-quadro profundo, giz branco, marca-texto amarelo,
+ * giz coral e giz azul. Paleta própria do jogo: nada da marca Armadaine
+ * (navy/teal/âmbar institucional) nem do projeto-modelo (roxo-noite/
+ * letreiro). Aqui o amarelo é marca-texto sobre o quadro.
+ */
+@theme {
+  --color-quadro-950: #0a201a;
+  --color-quadro-900: #0e2a23;
+  --color-quadro-800: #14382f;
+  --color-quadro-700: #1c4a3e;
+  --color-giz-50: #f7f4e8;
+  --color-giz-100: #efe9d6;
+  --color-giz-200: #ddd3b8;
+  --color-marca-300: #ffe066;
+  --color-marca-400: #ffd23f;
+  --color-marca-500: #f5b921;
+  --color-coral-400: #ff8a66;
+  --color-coral-500: #ff6b4a;
+  --color-coral-600: #e04e2e;
+  --color-azulgiz-300: #9fd8cb;
+  --color-azulgiz-400: #6fc3b2;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Space Grotesk Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+}
+
+html { background-color: #0a201a; }
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse 70% 42% at 88% -6%, rgba(255, 210, 63, 0.13), transparent 70%),
+    radial-gradient(ellipse 60% 38% at 6% 0%, rgba(111, 195, 178, 0.14), transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(247, 244, 232, 0.025) 32px),
+    #0a201a;
+  color: #f7f4e8;
+  min-height: 100vh;
+}
+
+::selection { background: #ffd23f; color: #0a201a; }
+
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

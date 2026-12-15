@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sisu Três Notas — jogo/simulador do Sisu 2027: compare Enem 2024, 2025 e 2026 por curso e pesos, descubra qual edição rende mais em cada opção, monte a estratégia das 2 opções e o plano B Prouni/Fies. Exemplo editável, sem corte inventado, grátis e local."
+    />
+    <meta name="theme-color" content="#0a201a" />
+    <!--
+      CSP via <meta>: o GitHub Pages não permite cabeçalhos customizados.
+      O jogo é 100% local: não carrega script, fonte ou imagem de terceiros.
+      NUNCA colocar a diretiva de framing aqui (baseline A39): ela só vale
+      por header HTTP e o navegador emite uma mensagem no console quando
+      vem por <meta> — o console tem que ficar totalmente silencioso. A
+      proteção contra framing é o frame-buster em src/main.tsx.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Sisu Três Notas — qual Enem rende mais em cada curso?</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: sans-serif; padding: 2rem; text-align: center">
+        O Sisu Três Notas precisa de JavaScript para funcionar — todos os seus dados ficam no seu
+        aparelho.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
