@@ -72,3 +72,8 @@ CI; console 0 mensagens verificado local e no CI.
   escala 1, colorScheme light, document.fonts.ready), baseline regenerada
   com revisão visual registrada (mesma UI), diff local 0,000%,
   axe 1 grave = teto ratchet conhecido.
+- Correção CI 16/12, HEAD de design 5854dbe (não-visual, preventiva —
+  classe provada preco 4,499%/phishing 17,175%): baseline visual
+  regenerada sobre a UI atual com revisão visual registrada, script
+  já endurecido, sem tocar interface; diff local 0,000%, axe 1 grave(s)
+  = teto ratchet conhecido.
