@@ -55,3 +55,11 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Personalidade onda 3 (16/12/2026): notas do Sisu — direção própria, fora do esqueleto repetido. */
+body{background-image:repeating-linear-gradient(180deg,transparent 0 27px,#1d4ed818 27px 28px)}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:12px}
+button,.botao{border-radius:12px}
+header{border-bottom:4px solid #1d4ed8}
+table{display:block;max-width:100%;overflow-x:auto}
