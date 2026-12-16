@@ -12,9 +12,9 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 4 | Contrato/API | N/A | Sem API própria nem consumo de API em runtime |
 | 5 | Sistema | ✅ | Build Vite + preview servido e navegado pelo console-check |
 | 6 | E2E/UI | ✅ | `scripts/console-check.mjs`: editar nota, apostar no desafio, revelar, 4 abas |
-| 7 | Acessibilidade | ✅ | Rótulos `aria-label` em todos os campos, `role=tab`, foco visível, `prefers-reduced-motion` |
-| 8 | Visual | ✅ | Identidade própria conferida no build; layout responsivo (tabelas com rolagem horizontal) |
-| 9 | Performance | ✅ | Bundle único ~222 kB (gzip ~69 kB), fontes auto-hospedadas, sem rede em runtime |
+| 7 | Acessibilidade | evidência | axe-core 4.14.1 via scripts/elevacao-ui.mjs no CI (job elevacao), teto ratchet 1 violação(ões) critical/serious — violação conhecida aguardando pausa de design 16/12 10:26, sem mudança de interface nesta onda; próxima subida: zerar após a pausa |
+| 8 | Visual | ✅ | visual-regression desktop 1280x800 contra baseline versionada tests/visual-regression/baseline.png (scripts/elevacao-ui.mjs, diff máx 2%, animações desligadas, canvas mascarado) + snapshot estrutural na suíte; atualização de baseline só com revisão visual registrada |
+| 9 | Performance | evidência | performance budget em scripts/elevacao-ui.json: 349000 bytes / 30000ms (medido 278973 bytes na elevação + margem), estouro reprova o CI (job elevacao) |
 | 10 | Carga | N/A | Sem servidor; hospedagem estática do GitHub Pages |
 | 11 | Estresse | N/A | Sem servidor nem fila; cálculo local O(cursos × edições) |
 | 12 | Soak | N/A | Sessão curta no navegador, sem processo de longa duração |
@@ -26,9 +26,9 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 18 | Secret scan | ✅ | Gitleaks histórico completo com trava A51 + TruffleHog verified,unknown |
 | 19 | Fuzz | ✅ | Job de fuzz no CI (`.github/workflows/fuzz.yml`, harness `fuzz/fuzz-motor-storage.ts`, FUZZ_RUNS=5000, RNG determinístico) sobre motor e storage; entradas extremas também nos testes unitários (A46, 15/12/2026) |
 | 20 | Pentest | ✅ | `docs/TESTE-ADVERSARIO.md` (vetores tentados e desprovados) |
-| 21 | Mutação | GAP | Superfície existe: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — antes N/A por desproporcionalidade, corrigido em 15/12/2026 (A65) |
+| 21 | Mutação | evidência | mutação dirigida scripts/mutation-check.mjs (3 mutantes nomeados no módulo crítico, break 100%), job elevacao do CI + workflow mutacao.yml semanal; próxima subida: ampliar mutantes/módulos |
 | 22 | Property-based | GAP | Superfície existe e o desafio determinístico é só evidência parcial: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) até property-based formal na suíte (A65, 15/12/2026) |
-| 23 | Snapshot | GAP | Superfície existe: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte); asserts semânticos atuais não são snapshot (A65, 15/12/2026) |
+| 23 | Snapshot | evidência | snapshot estrutural da página na suíte (elevacao.test.ts, __snapshots__ versionado) + baseline visual PNG versionada; snapshot local sincronizado com .git/HEAD conferido contra o remoto (A90) |
 | 24 | Compatibilidade | ✅ | Navegadores modernos (ES2022); sem API exótica |
 | 25 | Dispositivo/responsivo | ✅ | Grades que colapsam, tabelas com `overflow-x-auto`, viewport meta |
 | 26 | Offline/PWA | N/A | Sem service worker por decisão registrada (A29); página carregada funciona sem rede |
@@ -49,3 +49,20 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 
 Total: 55 testes automatizados (`npm test`), lint, typecheck e build no
 CI; console 0 mensagens verificado local e no CI.
+
+## Elevação onda 7 — 16/12/2026 (piso v2.28 A81–A90, regras 46–48, F61–F71)
+
+- Coverage (A82): @vitest/coverage-v8, medido statements/branches/functions/lines
+  90,87/85,65/85,22/93,63, thresholds ratchet [90, 85, 85, 93] na config do Vitest; CI roda
+  `npm run test:coverage`. Meta de subida: 90/85/90/90.
+- Mutação (A83), axe (A84), visual (A85) e performance (A86): comandos nas
+  linhas da matriz acima; tudo ferramenta real que reprova no CI, nunca menção.
+- Frescor de dados (A87): N/A por superfície inexistente: sem arquivos de dados externos que envelhecem (dados sintéticos/versionados no código); detector piso-frescor-dados N/A.
+- innerHTML (A88): nenhuma atribuição dinâmica em src (confirmado no remoto;
+  guarda automatizada em elevacao.test.ts reprova innerHTML/eval novo).
+- Monolito de UI (A89): nenhum arquivo de UI >800 linhas (guarda na suíte);
+  nenhuma extração/mudança de interface nesta onda (pausa de design 10:26).
+- Snapshot local (A90): clone com .git em ~/workspace/github-repos/sisu-tres-notas,
+  HEAD conferido contra o remoto após o push.
+- Restante honesto: GAPs anteriores fora do piso (ex.: property-based,
+  pentest, dispositivo) seguem nomeados com dono/prazo nas linhas acima.
