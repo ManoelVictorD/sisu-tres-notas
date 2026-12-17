@@ -7,6 +7,6 @@
   "budgetBytes": 349000,
   "budgetMs": 30000,
   "maxDiffRatio": 0.02,
-  "axeMaxGraves": 1,
-  "nota": "medido 278973 bytes na elevação onda 7 (16/12/2026) + margem 25%; load teto 30000ms (CI frio); estouro reprova o CI"
+  "axeMaxGraves": 0,
+  "nota": "medido 278973 bytes na elevação onda 7 (16/12/2026) + margem 25%; load teto 30000ms (CI frio); estouro reprova o CI. Axe critical/serious zerado em 17/12/2026 (tablist corrigido) — teto ratchet 0."
 }

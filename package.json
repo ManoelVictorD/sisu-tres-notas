@@ -18,7 +18,8 @@
     "console-check": "node scripts/console-check.mjs",
     "test:coverage": "vitest run --coverage",
     "test:mutation": "node scripts/mutation-check.mjs",
-    "test:ui": "node scripts/elevacao-ui.mjs"
+    "test:ui": "node scripts/elevacao-ui.mjs",
+    "qa:visual": "node scripts/qa-visual.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",

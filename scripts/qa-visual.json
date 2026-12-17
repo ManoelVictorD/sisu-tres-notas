@@ -1,0 +1,34 @@
+{
+  "dir": "dist",
+  "base": "/sisu-tres-notas/",
+  "toolsDir": ".",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/*.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "preencherTodosSeletor": "input[aria-label^='Nota de']",
+          "valor": "0"
+        },
+        {
+          "esperaTexto": "Nenhuma nota preenchida"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "preencherRotulo": "Nota de Matemática no Enem 2026",
+          "valor": "1500"
+        },
+        {
+          "esperaTexto": "fora da faixa do Enem"
+        }
+      ]
+    }
+  }
+}

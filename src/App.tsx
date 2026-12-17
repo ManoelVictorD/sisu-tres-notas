@@ -77,7 +77,14 @@ export default function App() {
     escolaPublicaOuBolsista: escolaPublica,
   });
 
+  const [avisoNota, setAvisoNota] = useState('');
   function mudarNota(edicao: Edicao, area: AreaId, valor: string) {
+    const numero = Number(valor);
+    setAvisoNota(
+      valor !== '' && (numero > 1000 || numero < 0)
+        ? `Nota fora da faixa do Enem (0 a 1000): ajustamos ${valor} para ${limitarNota(numero)}. Confira o boletim.`
+        : '',
+    );
     setEstado((atual) => ({
       ...atual,
       notas: {
@@ -157,7 +164,7 @@ export default function App() {
         </p>
       </header>
 
-      <nav aria-label="Seções do jogo" className="flex flex-wrap justify-center gap-2">
+      <nav role="tablist" aria-label="Seções do jogo" className="flex flex-wrap justify-center gap-2">
         {ABAS.map((nome) => (
           <button
             key={nome}
@@ -186,8 +193,19 @@ export default function App() {
               Começamos com uma candidata fictícia de exemplo. Troque pelos seus boletins do Enem
               2024, 2025 e 2026 — as médias recalculam na hora. Nada sai do aparelho.
             </p>
+            {avisoNota && (
+              <p role="alert" className="mt-3 rounded-xl border border-coral-400 bg-coral-600/20 px-4 py-3 text-sm font-semibold text-giz-50">
+                {avisoNota}
+              </p>
+            )}
+            {EDICOES.every((e) => AREAS.every((a) => estado.notas[e][a.id] === 0)) && (
+              <p role="status" className="mt-3 rounded-xl border border-dashed border-azulgiz-400 px-4 py-3 text-sm text-giz-100">
+                Nenhuma nota preenchida ainda: digite as notas dos seus três boletins acima e a
+                comparação por curso aparece na hora.
+              </p>
+            )}
             <div className="mt-5 overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-sm">
+              <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr>
                     <th scope="col" className="p-2 text-left text-azulgiz-300">Área</th>
@@ -214,7 +232,7 @@ export default function App() {
                             aria-label={`Nota de ${area.nome} no Enem ${edicao}`}
                             value={estado.notas[edicao][area.id]}
                             onChange={(e) => mudarNota(edicao, area.id, e.target.value)}
-                            className="w-24 rounded-lg border border-quadro-700 bg-quadro-950 px-2 py-1.5 text-center font-mono text-giz-50"
+                            className="w-16 rounded-lg border border-quadro-700 bg-quadro-950 px-1 py-1.5 text-center font-mono text-giz-50 sm:w-24 sm:px-2"
                           />
                         </td>
                       ))}
