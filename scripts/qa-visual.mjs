@@ -186,7 +186,7 @@ try {
     await page.evaluate(axeSource);
     const violacoes = await page.evaluate(async () => {
       const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });
-      return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, alvo: v.nodes[0]?.target?.join(" ") ?? "" }));
+      return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, alvo: (v.nodes[0]?.target?.join(" ") ?? "") + " :: " + (v.nodes[0]?.html ?? "").slice(0,160) + " :: " + (v.nodes[0]?.any?.[0]?.message ?? "") }));
     });
     const graves = violacoes.filter((v) => v.impact === "serious" || v.impact === "critical");
     console.log(`axe [${vp.nome}]: violações=${violacoes.length} critical/serious=${graves.length}`);
