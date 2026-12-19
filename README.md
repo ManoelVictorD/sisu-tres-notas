@@ -24,6 +24,10 @@ decisão antes:
 5. **Plano B** — Prouni (bolsa integral/parcial) e Fies pelas regras
    gerais de renda, média mínima e redação, para ninguém ficar sem plano.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-desktop.png)
+
 ## Honestidade dos dados
 
 - Cursos e pesos são **exemplos declarados e editáveis** — peso real é por
