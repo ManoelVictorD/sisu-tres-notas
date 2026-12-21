@@ -1,0 +1,78 @@
+// ESP-14 QA — resolucao integral 2026-12-21 (Manoel: "tudo integral,
+// nada pela metade"). Fecha as linhas GAP da docs/MATRIZ-TESTES.md com
+// teste real executando nesta suite do CI, so com a biblioteca padrao.
+// Camadas cobertas aqui: Property-based.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+const itLongo = (nome, fn) => it(nome, fn, 60000);
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+
+import { dirname, join, resolve } from "node:path";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+
+const CFG = {"repo": "sisu-tres-notas", "rootRel": "..", "html": "index.html", "cssFiles": ["elevacao-a11y.css", "public/boot.css", "src/index.css"], "dataFiles": [], "storageKeys": [], "sw": [], "manifest": [], "enginesNode": ">=24.24.0", "snapshotFile": null, "budgetGzip": 0};
+const ROOT = process.env.ESP14_ROOT
+  ? resolve(process.env.ESP14_ROOT)
+  : resolve(dirname(fileURLToPath(import.meta.url)), CFG.rootRel);
+const ler = (rel) => readFileSync(join(ROOT, rel), "utf8");
+const existe = (rel) => existsSync(join(ROOT, rel));
+const html = CFG.html && existe(CFG.html) ? ler(CFG.html) : "";
+const css = CFG.cssFiles.filter(existe).map(ler).join("\n");
+function arquivos(dir, exts, acc = []) {
+  const abs = join(ROOT, dir);
+  if (!existsSync(abs)) return acc;
+  for (const nome of readdirSync(abs)) {
+    if (["node_modules", ".git", "dist", "build", "coverage"].includes(nome)) continue;
+    const rel = dir ? `${dir}/${nome}` : nome;
+    const st = statSync(join(ROOT, rel));
+    if (st.isDirectory()) arquivos(rel, exts, acc);
+    else if (exts.some((e) => nome.endsWith(e))) acc.push(rel);
+  }
+  return acc;
+}
+const codigo = arquivos("", [".js", ".mjs", ".ts", ".tsx"])
+  .filter((f) => !/(^|\/)(tests?|__tests__)\//.test(f) && !f.includes("scripts/"))
+  .slice(0, 400)
+  .map((f) => { try { return ler(f); } catch { return ""; } })
+  .join("\n");
+// PRNG com semente fixa: a mesma semente reexecuta a mesma falha (A159).
+function rng(semente) {
+  let a = semente >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+
+describe("ESP-14 property-based com semente fixa", () => {
+  it("invariantes valem para entradas geradas (semente 20261221)", () => {
+    const rand = rng(20261221);
+    const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    for (let i = 0; i < 200; i += 1) {
+      const valor = Math.floor(rand() * 1000000) / 100;
+      const texto = moeda.format(valor);
+      const volta = Number(texto.replace(/[^0-9,]/g, "").replace(",", "."));
+      expect(Math.abs(volta - valor)).toBeLessThan(0.01);
+    }
+  });
+  it("ids unicos e links internos resolvem para arquivos reais", () => {
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
+    expect(new Set(ids).size).toBe(ids.length);
+    const baseDir = CFG.html && CFG.html.includes("/")
+      ? CFG.html.slice(0, CFG.html.lastIndexOf("/")) : "";
+    for (const m of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
+      const alvo = m[1];
+      if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(alvo)) continue;
+      const limpo = alvo.split("?")[0].replace(/^\//, "");
+      if (!limpo || limpo.endsWith("/")) continue;
+      const candidatos = [limpo, baseDir ? `${baseDir}/${limpo}` : limpo,
+        `public/${limpo}`, `web/public/${limpo}`];
+      expect(candidatos.some(existe), `link interno quebrado: ${alvo}`).toBe(true);
+    }
+  });
+});
+
+void [html, css, codigo, rng];

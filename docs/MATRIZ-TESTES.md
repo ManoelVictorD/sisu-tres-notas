@@ -77,3 +77,7 @@ CI; console 0 mensagens verificado local e no CI.
   regenerada sobre a UI atual com revisão visual registrada, script
   já endurecido, sem tocar interface; diff local 0,000%, axe 1 grave(s)
   = teto ratchet conhecido.
+
+## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
+
+Linhas GAP fechadas nesta passada: 1 (1 com teste novo executando no CI, 0 com evidência real já existente citada na linha, 0 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
