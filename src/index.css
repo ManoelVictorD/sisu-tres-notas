@@ -64,3 +64,13 @@ input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; marg
 header { border-bottom: 3px dashed rgba(247, 244, 232, 0.28); }
 h1 span { display: inline-block; transform: rotate(-1.2deg); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); }
 section { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+
+/* CLS (AUD-04, 21/12/2026): no celular o título nasce na fonte de
+   reserva em uma linha e, quando a Fraunces carrega, "Três Notas"
+   quebra para a segunda linha empurrando todo o conteúdo (CLS 0,118
+   em 390px). A altura das duas linhas fica reservada na largura em
+   que a quebra acontece; acima dela o título cabe em uma linha e
+   nada muda. */
+@media (max-width: 26rem) {
+  h1 { min-height: 6.75rem; }
+}

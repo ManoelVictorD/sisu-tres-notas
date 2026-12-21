@@ -33,3 +33,15 @@ describe('estados da UI — Sisu Três Notas', () => {
     expect(await screen.findByText(/Nenhuma nota preenchida ainda/i)).toBeInTheDocument();
   }, 60000);
 });
+
+describe('CLS: altura do título reservada no celular (AUD-04, 21/12/2026)', () => {
+  it('h1 reserva duas linhas na largura em que a Fraunces quebra o título', () => {
+    // Regressão: em 390px o título nascia em uma linha na fonte de
+    // reserva e quebrava para duas quando a Fraunces carregava,
+    // empurrando todo o conteúdo (CLS 0,118). A reserva de altura no
+    // CSS tem que existir na faixa de largura da quebra.
+    const css = readFileSync('src/index.css', 'utf8');
+    expect(css).toContain('@media (max-width: 26rem)');
+    expect(css).toContain('h1 { min-height: 6.75rem; }');
+  });
+});

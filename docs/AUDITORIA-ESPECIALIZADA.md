@@ -36,3 +36,37 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 | AUD-01 Design/personalidade | PASSA | Motivo próprio (notas do Sisu) na folha de contato 07; vizinhos nomeados em `docs/DESIGN.md` com diferenciação de motivo/composição/cabeçalho; sem hero gradiente genérico nem emoji-iconografia como estrutura. |
 | AUD-03 UX/responsivo | PASSA | Roteiro nos 3 viewports (carga, foco de teclado, rolagem e retorno): desktop: HTTP 200, 34 elementos interativos, foco de teclado em BUTTON:Desafio, overflow 0px, erros de console 0; tablet: HTTP 200, 34 elementos interativos, foco de teclado em BUTTON:Desafio, overflow 0px, erros de console 0; mobile: HTTP 200, 34 elementos interativos, foco de teclado em BUTTON:Desafio, overflow 0px, erros de console 0. Captura pós-correção: desktop: overflow 0px, erros de console 0; tablet: overflow 0px, erros de console 0; mobile: overflow 0px, erros de console 0. |
 | AUD-08 Arsenal aplicado | PASSA | Cadeia referência→decisão→evidência em `docs/DESIGN.md` (baseline A92–A106, WCAG 2.2 AA, material do domínio; dashboard genérico rejeitado com motivo). |
+
+## Auditoria especializada 2026-12-21 — Frente H (AUD-04, CLS)
+
+Base auditada: HEAD `7ba114d` (relido ao vivo antes do push). Interface
+real servida nas Pages: build Vite (`dist`, workflow `pages.yml`);
+medição local sobre o build de produção gerado da fonte. CLS
+confirmado localmente (Chromium headless, 3 repetições por largura,
+valores idênticos aos das Pages): desktop 1440 = 0,0018, tablet 768 =
+0,0028, mobile 390 = 0,118. Causa: em 390px o título nasce em uma linha
+na fonte de reserva e, quando a Fraunces carrega, "Três Notas" quebra
+para a segunda linha empurrando todo o conteúdo. Correção na fonte
+(`src/index.css`): altura das duas linhas do título reservada na faixa
+de largura em que a quebra acontece (até 26rem); acima dela o título
+cabe em uma linha e nada muda. Identidade do quadro de giz preservada.
+
+Re-medição local depois da correção, sobre novo build (3 repetições):
+CLS 0,0018 em 1440, 0,0028 em 768 e 0,0148 em 390 (restante é o selo
+do título se acomodando dentro da altura reservada, sem empurrar o
+conteúdo), overflow horizontal 0, console limpo, screenshots
+1440/768/390 olhados sem sobreposição nem corte. Regressão nomeada:
+describe `CLS: altura do título reservada no celular (AUD-04,
+21/12/2026)` em `tests/estados-ui.test.tsx`.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade do quadro de giz preservada; título idêntico depois da fonte carregar. |
+| AUD-02 Layout visual | PASSA | Screenshots 1440/768/390 olhados, overflow 0, sem sobreposição/corte. |
+| AUD-03 UX/responsivo | PASSA | Simulador inalterado nos 3 tamanhos; conteúdo não salta mais no celular. |
+| AUD-04 Acessibilidade/performance | PASSA | CLS 0,118 (mobile) antes; 0,0148 depois, dentro do teto de 0,1. |
+| AUD-05 Front-end/console | PASSA | Console limpo na re-medição; build de produção gerado da fonte. |
+| AUD-06 Back-end/segurança | PASSA | Sem mudança de dado, cálculo ou persistência; só CSS. |
+| AUD-07 Full-stack/contratos | PASSA | Fluxo do jogo inalterado; regressão de estados verde. |
+| AUD-08 Arsenal aplicado | PASSA | Reserva de altura para troca de fonte aplicada na fonte, com regressão nomeada. |
+| AUD-09 Cético independente | PASSA | Re-medição do zero sobre build novo, 3 repetições, fonte do shift (título) conferida. |
