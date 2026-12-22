@@ -27,7 +27,7 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 19 | Fuzz | ✅ | Job de fuzz no CI (`.github/workflows/fuzz.yml`, harness `fuzz/fuzz-motor-storage.ts`, FUZZ_RUNS=5000, RNG determinístico) sobre motor e storage; entradas extremas também nos testes unitários (A46, 15/12/2026) |
 | 20 | Pentest | ✅ | `docs/TESTE-ADVERSARIO.md` (vetores tentados e desprovados) |
 | 21 | Mutação | evidência | mutação dirigida scripts/mutation-check.mjs (3 mutantes nomeados no módulo crítico, break 100%), job elevacao do CI + workflow mutacao.yml semanal; próxima subida: ampliar mutantes/módulos |
-| 22 | Property-based | GAP | Superfície existe e o desafio determinístico é só evidência parcial: GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) até property-based formal na suíte (A65, 15/12/2026) |
+| 22 | Property-based | evidência | Gerador com semente fixa sobre o motor em `tests/property-based.test.ts`, executando no CI (`npm test`): 600 casos por propriedade, média entre mínimo e máximo, monotonicidade, escala de pesos, edição vencedora como máximo, ganho por área ordenado pelo peso, limitadores e sanitização sem lançar (ESP-14, 22/12/2026) |
 | 23 | Snapshot | evidência | snapshot estrutural da página na suíte (elevacao.test.ts, __snapshots__ versionado) + baseline visual PNG versionada; snapshot local sincronizado com .git/HEAD conferido contra o remoto (A90) |
 | 24 | Compatibilidade | ✅ | Navegadores modernos (ES2022); sem API exótica |
 | 25 | Dispositivo/responsivo | ✅ | Grades que colapsam, tabelas com `overflow-x-auto`, viewport meta |
@@ -64,8 +64,8 @@ CI; console 0 mensagens verificado local e no CI.
   nenhuma extração/mudança de interface nesta onda (pausa de design 10:26).
 - Snapshot local (A90): clone com .git em ~/workspace/github-repos/sisu-tres-notas,
   HEAD conferido contra o remoto após o push.
-- Restante honesto: GAPs anteriores fora do piso (ex.: property-based,
-  pentest, dispositivo) seguem nomeados com dono/prazo nas linhas acima.
+- Restante honesto registrado na onda 7; a linha de property-based foi
+  fechada depois, na passada ESP-14 de 22/12/2026 (ver seção final).
 - Correção CI 16/12 (não-visual): visual-regression reprovou no runner
   (diff 4,404% > 2%, scrollbar/hinting do Chrome do runner). Script
   endurecido (hide-scrollbars, font-render-hinting=none, disable-lcd-text,
@@ -81,3 +81,11 @@ CI; console 0 mensagens verificado local e no CI.
 ## Resolução ESP-14 QA — 2026-12-21 (ordem do Manoel: tudo integral)
 
 Linhas GAP fechadas nesta passada: 1 (1 com teste novo executando no CI, 0 com evidência real já existente citada na linha, 0 N/A justificado por superfície inexistente). Nenhuma linha virou evidência sem teste executando ou artefato/job citado.
+
+## Fechamento ESP-14 de 22/12/2026 (frente B2)
+
+Linha 22 (property-based) fechada com teste novo executando no CI:
+`tests/property-based.test.ts` gera casos com semente fixa sobre o
+motor real, sem biblioteca nova. A seção de 21/12/2026 acima declarava
+o fechamento, mas a linha 22 ainda constava como GAP; esta passada
+corrige a linha com a prova que executa.
