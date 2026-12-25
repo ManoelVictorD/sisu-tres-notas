@@ -153,7 +153,7 @@ export default function App() {
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-base text-giz-100/90">
           O Sisu 2027 aceita três edições do Enem e usa, em cada curso, a edição que rende a maior
-          média ponderada. A mesma edição pode vencer num curso e perder no outro — descubra onde
+          média ponderada. A mesma edição pode vencer num curso e perder no outro, descubra onde
           cada uma das suas notas rende mais, monte a estratégia das 2 opções e deixe o plano B
           pronto. Tudo no seu aparelho, sem conta.
         </p>
@@ -191,7 +191,7 @@ export default function App() {
             </h2>
             <p className="mt-1 text-sm text-giz-100/80">
               Começamos com uma candidata fictícia de exemplo. Troque pelos seus boletins do Enem
-              2024, 2025 e 2026 — as médias recalculam na hora. Nada sai do aparelho.
+              2024, 2025 e 2026, as médias recalculam na hora. Nada sai do aparelho.
             </p>
             {avisoNota && (
               <p role="alert" className="mt-3 rounded-xl border border-coral-400 bg-coral-600/20 px-4 py-3 text-sm font-semibold text-giz-50">
@@ -256,7 +256,7 @@ export default function App() {
               2 · Qual edição vence em cada curso?
             </h2>
             <p className="mt-1 text-sm text-giz-100/80">
-              Cursos e pesos de <strong>exemplo</strong> para treino — os pesos reais de cada
+              Cursos e pesos de <strong>exemplo</strong> para treino, os pesos reais de cada
               instituição estão no termo de adesão do Sisu. Clique num curso para editar os pesos
               e ver a sensibilidade.
             </p>
@@ -355,7 +355,7 @@ export default function App() {
             <p className="mt-1 text-sm text-giz-100/80">
               No Sisu você escolhe 2 opções, e a 2ª só é chamada se você não passar na 1ª. A{' '}
               <strong>nota de referência</strong> abaixo é um número que <em>você</em> define para
-              treinar a decisão (começa com um exemplo) — não é nota de corte oficial, que só
+              treinar a decisão (começa com um exemplo), não é nota de corte oficial, que só
               existe durante a inscrição.
             </p>
             <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -520,7 +520,7 @@ export default function App() {
           <h2 className="font-display text-2xl font-bold">Plano B: Prouni e Fies</h2>
           <p className="mt-1 text-sm text-giz-100/80">
             Se o Sisu não der, a mesma nota pode abrir bolsa (Prouni) ou financiamento (Fies) em
-            faculdade particular. Regras gerais abaixo — <strong>confirme sempre no edital
+            faculdade particular. Regras gerais abaixo, <strong>confirme sempre no edital
             vigente</strong>; este jogo não promete vaga nem bolsa.
           </p>
           <p className="mt-4 text-sm">
@@ -643,7 +643,7 @@ export default function App() {
       <footer className="mt-10 text-center text-xs text-giz-100/60">
         <p>
           Jogo educativo gratuito, feito para a janela curta de janeiro. Não é o site oficial do
-          Sisu, do Prouni ou do Fies — inscrição de verdade, só nos canais oficiais do MEC.
+          Sisu, do Prouni ou do Fies, inscrição de verdade, só nos canais oficiais do MEC.
         </p>
       </footer>
     </div>

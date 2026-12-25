@@ -325,7 +325,7 @@ export function avaliarPlanoB(entrada: EntradaPlanoB): ResultadoPlanoB {
   if (!redacaoOk) motivos.push('Redação zerada bloqueia Prouni e Fies.');
   if (!entrada.escolaPublicaOuBolsista) {
     motivos.push(
-      'Prouni é para quem fez o ensino médio em escola pública ou como bolsista integral (há outras vias no edital — confira).',
+      'Prouni é para quem fez o ensino médio em escola pública ou como bolsista integral (há outras vias no edital, confira).',
     );
   }
   const base = mediaOk && redacaoOk;
@@ -338,7 +338,7 @@ export function avaliarPlanoB(entrada: EntradaPlanoB): ResultadoPlanoB {
   }
   if (prouniIntegral) motivos.push('Perfil de bolsa integral do Prouni (renda até 1,5 SM por pessoa).');
   if (prouniParcial) motivos.push('Perfil de bolsa parcial do Prouni (renda até 3 SM por pessoa).');
-  if (fies) motivos.push('Perfil geral do Fies (renda até 3 SM por pessoa) — financiamento, não bolsa.');
+  if (fies) motivos.push('Perfil geral do Fies (renda até 3 SM por pessoa), financiamento, não bolsa.');
   return { prouniIntegral, prouniParcial, fies, motivos };
 }
 
