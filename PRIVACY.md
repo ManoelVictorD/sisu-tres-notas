@@ -24,3 +24,11 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Operador e instrução do controlador: fronteira de 31/12/2026
+
+As notas digitadas ficam no navegador de quem joga e nenhum dado
+pessoal sai do aparelho. Sem tratamento por terceiro, não há
+controlador nem operador, e o artigo 39 da LGPD não incide. Se um
+dia houver conta ou envio de notas, o registro de instrução do
+controlador nasce antes dessa coleta.

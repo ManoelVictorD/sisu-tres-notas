@@ -40,3 +40,24 @@ arsenal/conhecimento citadas por departamento acima → decisões de
 preservar funcionalidade/identidade e corrigir só o reprovado →
 evidências executáveis no CI (qa-visual, suíte, lint/type, segurança)
 e screenshots olhados registrados no relatório do grupo 7.
+
+## Três edições, sete práticas: 31/12/2026
+
+Base `a2795b8ebd8819d771d15a515bbefc8cd1b77a8d`. O jogo que compara Enem 2024, 2025 e 2026 por curso
+foi conferido sem sair do navegador:
+
+- Desktop (ESP-08) fica N/A: Electron e BrowserWindow não estão no
+  projeto, a tela é página web.
+- IoT/embarcado (ESP-09) fica N/A: aparelho nenhum, firmware
+  nenhum, canal de dispositivo nenhum.
+- Cloud/DevOps/SRE (ESP-10) fica N/A: processo próprio servindo
+  pedido é zero, e a decisão com gatilho mora em docs/SLO.md.
+- Segurança ofensiva (ESP-11) fica N/A: sem conta, sem cadastro,
+  sem recuperação, nada responde sobre pessoa.
+- Defensiva/AppSec (ESP-12) passa: padrão TypeScript do jogo em
+  docs/CODIFICACAO-SEGURA.md conforme PW.5.1, cobrado por ESLint,
+  tsc e format-check.
+- Privacidade/LGPD (ESP-13) fica N/A: a nota digitada não sai do
+  aparelho de quem joga, operador nenhum trata esse dado.
+- QA (ESP-14) passa: MC/DC do plano B integral, média, redação,
+  escola e renda retirando a bolsa um de cada vez.
