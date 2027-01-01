@@ -17,3 +17,7 @@ monitoramento caixa-preta combinado ao caixa-branca não tem
 superfície. Gatilho nomeado: se nascer servidor de contas ou de
 ranking, entram sonda externa, métrica interna e regra de chamado
 antes da estreia.
+
+## Quando chamar uma pessoa (ESP-20, 2027-01-01)
+
+Pessoa e chamada se a referencia de corte exibida estiver errada a ponto de mudar a escolha de curso ou o jogo nao abrir para quem visita, existe correcao imediata (ajustar a base de exemplo ou voltar a publicacao anterior) e o dano aparece na tela de quem simula. Captura divergente sem erro de numero e reclamacao de dificuldade viram registro para revisao.

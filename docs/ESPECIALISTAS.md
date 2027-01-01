@@ -61,3 +61,15 @@ foi conferido sem sair do navegador:
   aparelho de quem joga, operador nenhum trata esse dado.
 - QA (ESP-14) passa: MC/DC do plano B integral, média, redação,
   escola e renda retirando a bolsa um de cada vez.
+
+## ESP-15 a ESP-21 (2027-01-01)
+
+| Pratica | Veredito | Evidencia nesta passada |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Jogo sem imagem de conteudo na pagina; quadro e cartas sao desenho e texto, PNG somente em baseline visual. Busca executada sem superficie para srcset. |
+| ESP-16 titulo da pagina | PASSA | Aplicado: o titulo acompanha a aba aberta (simulador, desafio, plano B, regras e fontes), sem nota, curso escolhido ou placar no titulo. |
+| ESP-17 excecao nao ignorada | PASSA | Goto inicial da QA visual registra aviso nomeado antes de devolver nulo e o check-links declara o arquivo ilegivel pulado. |
+| ESP-18 ambiente documentado | PASSA | .env.example novo com ferramentas, ESP14_ROOT, fuzz, pasta de capturas e BASE_URL, sem valor real; protecao de .env ja existia. |
+| ESP-19 dependency review | PASSA | Revisao de dependencias so no pull_request, severidade alta reprova, SHA completo conferido. |
+| ESP-20 alerta acionavel | PASSA | Criterio de chamado ligado a referencia errada no docs/SLO.md. |
+| ESP-21 esquema de modelo | N/A | Simulacao e desafio por regra deterministica sobre notas de exemplo; busca sem treino, inferencia ou biblioteca de modelo. |

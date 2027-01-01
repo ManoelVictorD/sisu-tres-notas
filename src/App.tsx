@@ -35,6 +35,7 @@ const ROTULO_PERFIL: Record<string, string> = {
 
 export default function App() {
   const [aba, setAba] = useState<Aba>('Simulador');
+  useEffect(() => { document.title = `${aba}: Sisu Tres Notas`; }, [aba]);
   const [estado, setEstado] = useState<EstadoSalvo>(() => carregarEstado());
   const [cursoAberto, setCursoAberto] = useState<string>(CURSOS_EXEMPLO[0].id);
   const [semente, setSemente] = useState(20270115);
